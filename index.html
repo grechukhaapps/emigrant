@@ -104,7 +104,6 @@
     <h1>Який ти емігрант?</h1>
     <p class="lead">Чесно відповідаєш про своє життя за кордоном, а ми чесно кажемо, хто ти тепер: Свій із борщем, Вічний турист, Документний стратег чи хтось інший.</p>
     <button class="btn" id="btn-start">Пройти тест →</button>
-    <button class="btn ghost" id="btn-arch-from-start" style="margin-top:14px;">Усі архетипи</button>
   </section>
 
   <!-- ПИТАННЯ -->
@@ -357,7 +356,7 @@ function openArch(from){
   show("arch");
   try { history.replaceState(null, "", "#archetypes"); } catch(e) {}
 }
-$("btn-arch-from-start").onclick = () => openArch("start");
+
 $("btn-arch-from-result").onclick = () => openArch("result");
 $("btn-arch-back").onclick = () => {
   show(archReturn);
