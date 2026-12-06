@@ -426,15 +426,16 @@ async function drawCard(arch, second, p1, p2){
   const lastY = wrapText(x, arch.name, 540, 1175, 920, 104);
   x.fillStyle = "#B8F135";
   x.font = "700 52px -apple-system, 'Segoe UI', Roboto, sans-serif";
-  wrapText(x, arch.essence, 540, lastY + 105, 880, 66);
+  const essEnd = wrapText(x, arch.essence, 540, lastY + 105, 880, 66);
+  const qY = essEnd + 175;
   x.fillStyle = "#B8F135";
   x.font = "900 64px -apple-system, 'Segoe UI', Roboto, sans-serif";
-  x.fillText("А який ти емігрант?", 540, 1585);
+  x.fillText("А який ти емігрант?", 540, qY);
   x.fillStyle = "#B8F135";
-  rr(190, 1645, 700, 118, 59); x.fill();
+  rr(190, qY + 58, 700, 118, 59); x.fill();
   x.fillStyle = "#141414";
   x.font = "900 56px -apple-system, 'Segoe UI', Roboto, sans-serif";
-  x.fillText("ПРОЙТИ ТЕСТ", 540, 1725);
+  x.fillText("ПРОЙТИ ТЕСТ", 540, qY + 138);
   x.fillStyle = "#9D8CFF";
   x.font = "600 38px -apple-system, 'Segoe UI', Roboto, sans-serif";
   x.fillText("OhCanada", 540, 1882);
@@ -460,8 +461,8 @@ async function finish(){
     const w = Math.round(t.pct / top[0].pct * 100);
     return '<div class="stat-row"><div class="stat-name">' + a.name + '</div><div class="bar"><span style="width:' + w + '%"></span></div><div class="stat-pct">' + t.pct + '%</div></div>';
   }).join("");
-  const blendLines = [second, ARCH[top[2].key]].filter(Boolean).map(extra =>
-    "А ще в тобі живе " + extra.name.charAt(0).toLowerCase() + extra.name.slice(1) + ": " + extra.essence + ".");
+  const blendLines = [second, ARCH[top[2].key]].filter(Boolean).map((extra, i) =>
+    (i === 0 ? "А ще в тобі живе " : "І домішка ") + extra.name.charAt(0).toLowerCase() + extra.name.slice(1) + ": " + extra.essence + ".");
   $("r-blend").textContent = blendLines.join("\n");
   show("result");
   try {
